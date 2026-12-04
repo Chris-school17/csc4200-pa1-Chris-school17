@@ -25,8 +25,8 @@ whole conversations, but keep them in case you are asked._
 
 | # | Who | What was asked (summary) | What was used from the answer | What was changed or rejected | How it was checked |
 |---|---|---|---|---|---|
-| 1 |  | | | | |
-| 2 | | | | | |
+| 1 | Brandon Roos | I asked my recv_exact function wasn't responding on the client side | I used the edits it made to my recv_eact function | Nothing | I read the documentation and re ran etpt_selfcheck.py | 
+| 2 | Brandon Roos | I asked why etpt_selfcheck.py test S11 was failing despite all other server side tests passing | I used the fixes it suggested for my Transport_etpt.py function | Nothing | I read the documentation and re ran etpt_selfcheck.py |
 
 ## 4. Where AI-produced material remains
 
