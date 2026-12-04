@@ -49,7 +49,7 @@ def main():
         seconds = time.monotonic() - t0
         transport.close(conn)
         st = transport.stats(conn)
-    except Exception as e:                                    # noqa: BLE001
+    except Exception as e:                                   
         if not isinstance(e, ConnectionError):
             traceback.print_exc()
         print(f"etpt-send: transfer failed: {e}", file=sys.stderr)
