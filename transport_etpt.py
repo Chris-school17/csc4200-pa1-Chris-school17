@@ -50,7 +50,7 @@ class Connection:
         self.local_seq = 0
         self.expected_seq = 1
         
-        # Statistics counters (Specification Section 10)[cite: 9]
+       
         self.segments_sent = 0
         self.retransmissions = 0
         self.timeouts = 0
@@ -62,7 +62,7 @@ class Connection:
         self.checksum_failures = 0
         self.invalid = 0
         
-        # RTT and RTO estimator variables (seconds)[cite: 6]
+       
         self.srtt = None
         self.rttvar = None
         self.rto = etpt.INIT_RTO
@@ -116,7 +116,7 @@ def accept(listener):
         if flags & etpt.SYN:
             conn = Connection(listener, peer_addr, is_server=True)
             conn.expected_seq = (seq + 1) & 0xFFFFFFFF
-            conn.local_seq = 1  # Acceptor data/FIN numbering starts at 1[cite: 4]
+            conn.local_seq = 1  
             
             ack_seg = etpt.encode(etpt.ACK, conn.local_seq, conn.expected_seq)
             listener.sendto(ack_seg, peer_addr)
@@ -131,7 +131,7 @@ def connect(host, port):
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     peer_addr = (host, port)
     conn = Connection(sock, peer_addr, is_server=False)
-    conn.local_seq = 0  # Connector SYN is segment 0[cite: 4]
+    conn.local_seq = 0  
     
     retries = 0
     current_rto = etpt.INIT_RTO
@@ -154,10 +154,10 @@ def connect(host, port):
             flags, seq, ack, payload = etpt.decode(datagram)
             
             if (flags & etpt.ACK) and not (flags & etpt.SYN) and ack == 1:
-                if retries == 0:  # Karn's rule for SYN
+                if retries == 0:  
                     _update_rto(conn, rtt)
                 
-                conn.local_seq = 1  # Connector first data segment is 1[cite: 4]
+                conn.local_seq = 1 
                 conn.expected_seq = 1
                 
                 ack_seg = etpt.encode(etpt.ACK, conn.local_seq, conn.expected_seq)
@@ -289,13 +289,13 @@ def recv_exact(conn, n):
                 conn.invalid += 1
             continue
 
-        if flags & etpt.SYN:                 # repeated SYN: our ACK was lost
+        if flags & etpt.SYN:                 
             conn.duplicates += 1
             send_ack(conn)
             continue
 
         if not payload and not (flags & etpt.FIN):
-            continue                         # pure ACK: no sequence number, never ACKed
+            continue                        
 
         if seq == conn.expected_seq:
             conn.expected_seq = (conn.expected_seq + 1) & 0xFFFFFFFF
@@ -307,7 +307,7 @@ def recv_exact(conn, n):
             conn.duplicates += 1
         else:
             conn.out_of_order += 1
-        send_ack(conn)                      # every segment is ACKed at once (6.2)
+        send_ack(conn)                    
 
     result = bytes(conn.recv_buffer[:n])
     del conn.recv_buffer[:n]
